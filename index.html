@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Professional Dashboard Services — Udhaya</title>
+  <style>
+    :root{
+      --brand1:#6a11cb; --brand2:#fc253b; --bg:#f4f6f9; --card:#ffffff; --text:#1f2937;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:"Times New Roman", serif;background:var(--bg);color:var(--text)}
+    a{color:inherit;text-decoration:none}
+
+    /* NAVBAR */
+    nav{
+      position:fixed;top:0;left:0;width:100%;z-index:1000;
+      background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1);
+      display:flex;justify-content:center;gap:24px;padding:14px 20px;
+    }
+    nav a{font-weight:700;color:var(--brand1);transition:.2s}
+    nav a:hover{color:var(--brand2)}
+
+    /* HERO */
+    header.hero{
+      background: linear-gradient(45deg, var(--brand1), var(--brand2));
+      color:#fff; text-align:center; padding:120px 20px 80px;
+    }
+    .hero h1{margin:0;font-weight:800;font-size:clamp(24px,4vw,40px)}
+    .hero h2{margin-top:10px;font-weight:600}
+    .hero p{opacity:.95;margin:12px auto 0;max-width:740px;font-size:clamp(14px,2.2vw,18px)}
+    .btn{
+      display:inline-block;margin-top:24px;padding:12px 22px;background:#fff;color:var(--brand2);
+      border-radius:12px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.15);
+      transition:transform .15s ease, box-shadow .15s ease
+    }
+    .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.2)}
+
+    /* WRAPPER */
+    .wrap{max-width:1200px;margin:0 auto;padding:80px 16px 40px}
+    h2{margin:18px 0 10px;text-align:center;font-size:clamp(18px,3vw,28px)}
+    .sub{margin:0 0 18px;text-align:center;color:#141517;font-size:14px}
+
+    /* GRID */
+    .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;justify-items:center}
+    .chart-card{
+      width:260px; max-width:100%; background:var(--card); border-radius:14px; padding:10px 12px;
+      box-shadow:0 6px 18px rgba(0,0,0,.08); display:flex; flex-direction:column; align-items:stretch
+    }
+    .chart-title{font-size:14px;font-weight:700;color:#374151;margin:2px 4px 8px}
+    .chart-canvas{width:100%; height:160px !important;}
+
+    .kpi-value{font-size:26px;font-weight:800;text-align:center;margin-top:8px;color:var(--brand1)}
+
+    /* CONTACT */
+    .contact-email{
+      text-align:center;
+      font-weight:bold;
+      font-size:18px;
+      color:#000;
+      margin-top:16px;
+    }
+
+    footer{background:#111827;color:#e5e7eb;text-align:center;padding:18px}
+    footer a{color:#93c5fd;text-decoration:none}
+
+    html{scroll-behavior:smooth}
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="home">
+    <h1>PROFESSIONAL DASHBOARD</h1>
+    <h2>📊 Smart Dashboards for Every Business</h2>
+    <p>We design interactive dashboards in Power BI, Web & Python — simple, fast, and tailored for your business.</p>
+    <a class="btn" href="#dashboard">See Sample Dashboard</a>
+  </header>
+
+  <!-- DASHBOARD -->
+  <main class="wrap" id="dashboard">
+    <h2>Sample Dashboard (Mini Charts)</h2>
+    <p class="sub">Compact visual cards with charts + KPIs. Perfect for quick insights.</p>
+    <section class="charts">
+      <article class="chart-card"><div class="chart-title">Monthly Sales (Bar)</div><canvas id="barChart" class="chart-canvas"></canvas></article>
+      <article class="chart-card"><div class="chart-title">Revenue Trend (Line)</div><canvas id="lineChart" class="chart-canvas"></canvas></article>
+      <article class="chart-card"><div class="chart-title">Category Mix (Pie)</div><canvas id="pieChart" class="chart-canvas"></canvas></article>
+      <article class="chart-card"><div class="chart-title">Growth Rate (Area)</div><canvas id="areaChart" class="chart-canvas"></canvas></article>
+      <article class="chart-card"><div class="chart-title">Region Share (Donut)</div><canvas id="doughnutChart" class="chart-canvas"></canvas></article>
+      <article class="chart-card"><div class="chart-title">Stacked Bar</div><canvas id="stackedBarChart" class="chart-canvas"></canvas></article>
+      <article class="chart-card"><div class="chart-title">Clustered Bar</div><canvas id="clusteredBarChart" class="chart-canvas"></canvas></article>
+      <article class="chart-card"><div class="chart-title">KPI: Target Achievement</div><canvas id="kpiChart" class="chart-canvas"></canvas><div class="kpi-value">70% Achieved</div></article>
+    </section>
+  </main>
+
+  <!-- CONTACT -->
+  <section class="wrap" id="contact">
+    <h2>Need a Custom Dashboard?</h2>
+    <p class="sub">
+      If you want a professional & interactive dashboard for your business data, 
+      contact me via email. Share your dataset, I will create a customized 
+      Power BI / Web Dashboard based on your needs.
+    </p>
+    <p class="contact-email">
+      📧 Email: <a href="mailto:udhayalakshmisugumar13@gmail.com">udhayalakshmisugumar13@gmail.com</a>
+    </p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 Udhaya — Dashboard Services</p>
+  </footer>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const tinyOpts = (withAxes = true) => ({
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: true, position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } },
+        tooltip: { enabled: true, bodyFont: { size: 11 }, titleFont: { size: 12 } }
+      },
+      scales: withAxes ? {
+        x: { ticks: { font: { size: 9 } }, grid: { display: false } },
+        y: { ticks: { font: { size: 9 } }, grid: { color: 'rgba(0,0,0,.06)' } }
+      } : {}
+    });
+
+    const c1='#2575fc', c2='#6a11cb', c3='#00c851', c4='#ffbb33', c5='#ff4444', c6='#33b5e5';
+
+    new Chart(barChart, {type:'bar',data:{labels:['Jan','Feb','Mar','Apr','May'],datasets:[{label:'Sales',data:[12,19,8,17,25],backgroundColor:c1,borderRadius:6}]},options:tinyOpts(true)});
+    new Chart(lineChart, {type:'line',data:{labels:['Jan','Feb','Mar','Apr','May'],datasets:[{label:'Revenue',data:[5,15,10,20,30],borderColor:c2,backgroundColor:c2+'22',tension:.35,fill:false}]},options:tinyOpts(true)});
+    new Chart(pieChart, {type:'pie',data:{labels:['A','B','C'],datasets:[{data:[40,30,30],backgroundColor:[c1,c2,c3]}]},options:tinyOpts(false)});
+    new Chart(areaChart, {type:'line',data:{labels:['Jan','Feb','Mar','Apr','May'],datasets:[{label:'Growth',data:[3,7,12,18,28],borderColor:c3,backgroundColor:c3+'55',fill:true,tension:.35}]},options:tinyOpts(true)});
+    new Chart(doughnutChart, {type:'doughnut',data:{labels:['North','South','East','West'],datasets:[{data:[25,20,30,25],backgroundColor:[c5,c4,c3,c6],cutout:'60%'}]},options:tinyOpts(false)});
+    new Chart(stackedBarChart, {type:'bar',data:{labels:['2019','2020','2021'],datasets:[{label:'Product A',data:[10,20,30],backgroundColor:c1},{label:'Product B',data:[15,25,35],backgroundColor:c2}]},options:{...tinyOpts(true),scales:{x:{stacked:true},y:{stacked:true}}}});
+    new Chart(clusteredBarChart, {type:'bar',data:{labels:['Q1','Q2','Q3','Q4'],datasets:[{label:'Dept A',data:[15,20,25,30],backgroundColor:c3},{label:'Dept B',data:[10,15,20,25],backgroundColor:c4}]},options:tinyOpts(true)});
+    new Chart(kpiChart, {type:'doughnut',data:{labels:['Achieved','Remaining'],datasets:[{data:[70,30],backgroundColor:[c1,'#ddd'],cutout:'70%'}]},options:tinyOpts(false)});
+  </script>
+</body>
+</html>
+
